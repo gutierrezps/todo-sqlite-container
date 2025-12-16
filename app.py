@@ -1,10 +1,19 @@
 import os
+import signal
 import sqlite3
+import sys
 
-from flask import Flask, redirect, render_template, request, g
+from flask import Flask, g, redirect, render_template, request
+
+
+def handle_sigterm(signum, frame):
+    print("SIGTERM received")
+    sys.exit(0)
+
 
 app = Flask(__name__)
 app.config["DATABASE"] = os.path.join('data', 'flaskr.sqlite')
+signal.signal(signal.SIGTERM, handle_sigterm)
 
 
 def get_db():
